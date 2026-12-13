@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MochiGlow — Kawaii Aesthetic Skincare & Beauty</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FFF9F5',
+                        blush: '#FFD6E0',
+                        blushDark: '#FF9BB3',
+                        berry: '#FF5C8A',
+                        matcha: '#D8F3DC',
+                        matchaDark: '#74C69D',
+                        peach: '#FFE5D9',
+                        lavender: '#EAE4E9',
+                        cocoa: '#4A3B3C',
+                        cocoaLight: '#7D6B6D'
+                    },
+                    boxShadow: {
+                        'kawaii': '0 10px 25px -5px rgba(255, 155, 179, 0.25), 0 8px 10px -6px rgba(255, 155, 179, 0.15)',
+                        'card': '0 15px 35px -10px rgba(74, 59, 60, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(-2deg); }
+        }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+        .animate-float-slow { animation: floatSlow 5.5s ease-in-out infinite; }
+        .blob-bg {
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+        }
+    </style>
+</head>
+<body class="bg-cream text-cocoa font-sans antialiased selection:bg-blush selection:text-cocoa">
+
+    <!-- Top Promo Bar -->
+    <div class="bg-blush text-cocoa text-xs sm:text-sm font-medium py-2 px-4 text-center tracking-wide">
+        ✨ Gratis Ongkir & Sticker Pack Lucu untuk pembelian minimal Rp 150.000! Kode: <span class="font-bold underline decoration-berry">MOCHIGLOW</span> ✨
+    </div>
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 bg-cream/85 backdrop-blur-md border-b border-blush/50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 py-3.5 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-berry to-blushDark flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C13.5 6.5 17.5 10.5 22 12C17.5 13.5 13.5 17.5 12 22C10.5 17.5 6.5 13.5 2 12C6.5 10.5 10.5 6.5 12 2Z"/></svg>
+                </div>
+                <span class="font-display text-2xl font-bold tracking-tight text-cocoa">Mochi<span class="text-berry">Glow</span></span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-cocoaLight">
+                <a href="#produk" class="hover:text-berry transition">Koleksi Produk</a>
+                <a href="#keunggulan" class="hover:text-berry transition">Kenapa MochiGlow?</a>
+                <a href="#testimoni" class="hover:text-berry transition">Kata Bestie</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <button onclick="toggleCart()" class="relative bg-white hover:bg-blush/30 border border-blush px-4 py-2 rounded-full flex items-center gap-2 text-sm font-bold text-cocoa shadow-sm transition cursor-pointer">
+                    <svg class="w-5 h-5 text-berry" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                    <span class="hidden sm:inline">Keranjang</span>
+                    <span id="cart-badge" class="bg-berry text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-10 pb-16 md:pt-16 md:pb-24">
+        <div class="absolute -top-20 -left-20 w-72 h-72 bg-blush/40 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-32 -right-20 w-80 h-80 bg-matcha/50 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-10 items-center relative z-10">
+            <div class="text-center md:text-left space-y-6">
+                <div class="inline-flex items-center gap-2 bg-white border border-blush px-4 py-1.5 rounded-full text-xs font-bold text-berry shadow-sm">
+                    <span>🍓</span> 100% Vegan, Cruelty-Free & BPOM Certified
+                </div>
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-cocoa">
+                    Kulit Kenyal & Glowing Selembut <span class="text-berry underline decoration-wavy decoration-blushDark underline-offset-4">Mochi!</span>
+                </h1>
+                <p class="text-cocoaLight text-base sm:text-lg leading-relaxed max-w-lg mx-auto md:mx-0">
+                    Rangkaian skincare harian dengan ekstrak buah segar & formula lembut yang bikin kulitmu sehat, lembap, dan auto-cerah tanpa rasa lengket.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4 pt-2">
+                    <a href="#produk" class="w-full sm:w-auto bg-berry hover:bg-blushDark text-white font-display font-semibold text-base px-8 py-4 rounded-full shadow-kawaii transition transform hover:-translate-y-0.5 text-center">
+                        Belanja Sekarang ✨
+                    </a>
+                    <a href="#keunggulan" class="w-full sm:w-auto bg-white hover:bg-peach/50 text-cocoa border border-blush font-semibold text-sm px-7 py-4 rounded-full transition text-center">
+                        Lihat Kandungan Alami
+                    </a>
+                </div>
+                <div class="flex items-center justify-center md:justify-start gap-6 pt-3 text-xs font-semibold text-cocoaLight">
+                    <span class="flex items-center gap-1.5">🐰 No Animal Testing</span>
+                    <span class="flex items-center gap-1.5">🌸 Alcohol & Paraben Free</span>
+                </div>
+            </div>
+
+            <!-- Cute Hero Kawaii Illustration Composition -->
+            <div class="relative flex items-center justify-center">
+                <div class="w-80 h-80 sm:w-96 sm:h-96 bg-gradient-to-tr from-blush/70 via-peach/70 to-matcha/60 blob-bg flex items-center justify-center p-6 shadow-inner relative">
+                    <svg viewBox="0 0 400 380" class="w-full h-full drop-shadow-md animate-float" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M70 70 Q75 85 90 90 Q75 95 70 110 Q65 95 50 90 Q65 85 70 70Z" fill="#FF9BB3"/>
+                        <path d="M330 60 Q334 72 346 76 Q334 80 330 92 Q326 80 314 76 Q326 72 330 60Z" fill="#74C69D"/>
+                        <circle cx="95" cy="145" r="6" fill="#FFD166"/>
+                        <circle cx="315" cy="140" r="7" fill="#FF5C8A" opacity="0.6"/>
+
+                        <g transform="translate(145, 55)">
+                            <path d="M38 15 C38 0, 72 0, 72 15 L74 42 L36 42 Z" fill="#FF9BB3"/>
+                            <rect x="30" y="40" width="50" height="16" rx="6" fill="#FFFFFF" stroke="#4A3B3C" stroke-width="3"/>
+                            <rect x="18" y="56" width="74" height="175" rx="28" fill="#FFE5EC" stroke="#4A3B3C" stroke-width="3.5"/>
+                            <path d="M21 115 Q55 105 89 115 L89 203 C89 217 77 228 63 228 L47 228 C33 228 21 217 21 203 Z" fill="#FFB3C6"/>
+                            <rect x="27" y="128" width="56" height="72" rx="14" fill="#FFFFFF"/>
+                            <circle cx="43" cy="154" r="3.5" fill="#4A3B3C"/>
+                            <circle cx="67" cy="154" r="3.5" fill="#4A3B3C"/>
+                            <circle cx="44" cy="152.5" r="1.2" fill="#FFFFFF"/>
+                            <circle cx="68" cy="152.5" r="1.2" fill="#FFFFFF"/>
+                            <ellipse cx="37" cy="161" rx="4.5" ry="2.5" fill="#FF8FA3" opacity="0.7"/>
+                            <ellipse cx="73" cy="161" rx="4.5" ry="2.5" fill="#FF8FA3" opacity="0.7"/>
+                            <path d="M50 160 Q55 166 60 160" fill="none" stroke="#4A3B3C" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M55 174 C50 174 48 180 55 186 C62 180 60 174 55 174 Z" fill="#FF5C8A"/>
+                            <path d="M51 174 L55 177 L59 174" fill="none" stroke="#52B788" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+
+                        <g transform="translate(45, 185)">
+                            <rect x="12" y="10" width="106" height="24" rx="12" fill="#FFD166" stroke="#4A3B3C" stroke-width="3.5"/>
+                            <path d="M18 34 L112 34 L106 96 C105 106 96 112 86 112 L44 112 C34 112 25 106 24 96 Z" fill="#FFF1E6" stroke="#4A3B3C" stroke-width="3.5"/>
+                            <circle cx="50" cy="68" r="3.5" fill="#4A3B3C"/>
+                            <circle cx="80" cy="68" r="3.5" fill="#4A3B3C"/>
+                            <ellipse cx="42" cy="75" rx="5" ry="2.5" fill="#FF9BB3" opacity="0.8"/>
+                            <ellipse cx="88" cy="75" rx="5" ry="2.5" fill="#FF9BB3" opacity="0.8"/>
+                            <path d="M60 73 Q65 79 70 73" fill="none" stroke="#4A3B3C" stroke-width="2.5" stroke-linecap="round"/>
+                        </g>
+
+                        <g transform="translate(245, 145) rotate(8)">
+                            <rect x="15" y="10" width="76" height="14" rx="4" fill="#95D5B2" stroke="#4A3B3C" stroke-width="3"/>
+                            <path d="M18 24 L88 24 L78 122 L28 122 Z" fill="#D8F3DC" stroke="#4A3B3C" stroke-width="3.5" stroke-linejoin="round"/>
+                            <rect x="33" y="122" width="40" height="22" rx="6" fill="#FFFFFF" stroke="#4A3B3C" stroke-width="3"/>
+                            <path d="M38 68 Q43 62 48 68" fill="none" stroke="#4A3B3C" stroke-width="2.8" stroke-linecap="round"/>
+                            <path d="M58 68 Q63 62 68 68" fill="none" stroke="#4A3B3C" stroke-width="2.8" stroke-linecap="round"/>
+                            <ellipse cx="36" cy="75" rx="4.5" ry="2.2" fill="#FF8FA3" opacity="0.7"/>
+                            <ellipse cx="70" cy="75" rx="4.5" ry="2.2" fill="#FF8FA3" opacity="0.7"/>
+                            <circle cx="53" cy="76" r="3" fill="#FF5C8A"/>
+                        </g>
+                    </svg>
+
+                    <div class="absolute -bottom-3 -left-2 sm:left-2 bg-white px-4 py-2.5 rounded-2xl shadow-card border border-blush flex items-center gap-2.5 animate-float-slow">
+                        <span class="text-2xl">💖</span>
+                        <div>
+                            <p class="text-xs font-bold text-cocoa">4.9/5 Rating</p>
+                            <p class="text-[11px] text-cocoaLight">12.000+ Bestie Puas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits / Why Us -->
+    <section id="keunggulan" class="py-12 bg-white/70 border-y border-blush/40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div class="bg-cream p-6 rounded-3xl border border-blush/60 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-blush/60 flex items-center justify-center text-2xl shrink-0">🍓</div>
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-cocoa">Ekstrak Buah Alami</h3>
+                        <p class="text-sm text-cocoaLight mt-1">Kaya antioksidan dari stroberi, peach, dan teh hijau untuk menutrisi skin barrier.</p>
+                    </div>
+                </div>
+                <div class="bg-cream p-6 rounded-3xl border border-matchaDark/30 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-matcha flex items-center justify-center text-2xl shrink-0">💧</div>
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-cocoa">Hidrasi 24 Jam</h3>
+                        <p class="text-sm text-cocoaLight mt-1">Tekstur ringan cepat meresap, bikin wajah kenyal tanpa menyumbat pori-pori.</p>
+                    </div>
+                </div>
+                <div class="bg-cream p-6 rounded-3xl border border-peach flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-peach flex items-center justify-center text-2xl shrink-0">🐰</div>
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-cocoa">Aman Kulit Sensitif</h3>
+                        <p class="text-sm text-cocoaLight mt-1">Teruji dermatologis, bebas alkohol keras, paraben, dan pewarna buatan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Catalog -->
+    <section id="produk" class="py-16 sm:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-berry">Katalog Produk</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-cocoa mt-2">Pilih Teman Glowing-mu ✨</h2>
+                <p class="text-cocoaLight text-sm sm:text-base mt-2">Klik gambar produk untuk melihat manfaat detail & kandungan utamanya.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mb-10" id="filter-buttons">
+                <button onclick="filterProducts('all')" data-cat="all" class="filter-btn bg-berry text-white px-5 py-2 rounded-full text-sm font-bold shadow-sm transition cursor-pointer">Semua Produk</button>
+                <button onclick="filterProducts('serum')" data-cat="serum" class="filter-btn bg-white text-cocoaLight hover:bg-blush/40 border border-blush px-5 py-2 rounded-full text-sm font-semibold transition cursor-pointer">Serum</button>
+                <button onclick="filterProducts('moisturizer')" data-cat="moisturizer" class="filter-btn bg-white text-cocoaLight hover:bg-blush/40 border border-blush px-5 py-2 rounded-full text-sm font-semibold transition cursor-pointer">Moisturizer</button>
+                <button onclick="filterProducts('cleanser')" data-cat="cleanser" class="filter-btn bg-white text-cocoaLight hover:bg-blush/40 border border-blush px-5 py-2 rounded-full text-sm font-semibold transition cursor-pointer">Cleanser</button>
+                <button onclick="filterProducts('lip')" data-cat="lip" class="filter-btn bg-white text-cocoaLight hover:bg-blush/40 border border-blush px-5 py-2 rounded-full text-sm font-semibold transition cursor-pointer">Lip Care</button>
+            </div>
+
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7"></div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimoni" class="py-16 bg-gradient-to-b from-blush/25 to-cream border-t border-blush/40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12">
+                <h2 class="font-display text-3xl font-bold text-cocoa">Apa Kata Bestie MochiGlow? 💬</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-3xl shadow-card border border-blush/50">
+                    <div class="text-amber-400 text-sm mb-2">★★★★★</div>
+                    <p class="text-sm text-cocoa leading-relaxed mb-4">"Packaging-nya gemes banget sampe sayang dibuang! Berry Dew Serum-nya beneran bikin bekas jerawat memudar dalam 2 minggu."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-blush flex items-center justify-center font-display font-bold text-berry">N</div>
+                        <div>
+                            <p class="text-xs font-bold text-cocoa">Nadia Putri</p>
+                            <p class="text-[11px] text-cocoaLight">Kulit Kombinasi</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-card border border-blush/50">
+                    <div class="text-amber-400 text-sm mb-2">★★★★★</div>
+                    <p class="text-sm text-cocoa leading-relaxed mb-4">"Peach Sorbet Moisturizer teksturnya kayak puding lembut, dingin di kulit dan makeup jadi nempel banget seharian."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-peach flex items-center justify-center font-display font-bold text-cocoa">A</div>
+                        <div>
+                            <p class="text-xs font-bold text-cocoa">Alya Rahma</p>
+                            <p class="text-[11px] text-cocoaLight">Kulit Kering</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-card border border-blush/50">
+                    <div class="text-amber-400 text-sm mb-2">★★★★★</div>
+                    <p class="text-sm text-cocoa leading-relaxed mb-4">"Matcha Cloud Wash nggak bikin kulit ketarik sama sekali! Wangi teh hijaunya nenangin banget habis pulang kuliah."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-matcha flex items-center justify-center font-display font-bold text-matchaDark">C</div>
+                        <div>
+                            <p class="text-xs font-bold text-cocoa">Clarissa Tan</p>
+                            <p class="text-[11px] text-cocoaLight">Kulit Sensitif</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-blush/60 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="font-display text-xl font-bold text-cocoa">Mochi<span class="text-berry">Glow</span></span>
+                <span class="text-xs text-cocoaLight">© 2026 Kawaii Skincare Studio.</span>
+            </div>
+            <p class="text-xs text-cocoaLight">Dibuat dengan 💖 untuk kulit sehat & cerahmu.</p>
+        </div>
+    </footer>
+
+    <!-- Quick View Modal -->
+    <div id="quick-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-cocoa/40 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-blush relative">
+            <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-cream hover:bg-blush flex items-center justify-center text-cocoa font-bold cursor-pointer">✕</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Slide-Over Cart Drawer -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleCart()" class="absolute inset-0 bg-cocoa/40 backdrop-blur-xs"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-cream shadow-2xl flex flex-col justify-between p-6">
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-blush">
+                    <h3 class="font-display text-xl font-bold text-cocoa">Keranjang Cantikmu 🛍️</h3>
+                    <button onclick="toggleCart()" class="w-8 h-8 rounded-full bg-white hover:bg-blush flex items-center justify-center font-bold cursor-pointer">✕</button>
+                </div>
+                <div id="cart-items" class="mt-4 space-y-3 max-h-[60vh] overflow-y-auto pr-1"></div>
+            </div>
+
+            <div class="border-t border-blush pt-4 space-y-4">
+                <div class="flex items-center justify-between text-sm">
+                    <span class="text-cocoaLight font-medium">Total Belanja</span>
+                    <span id="cart-total" class="font-display text-xl font-bold text-berry">Rp 0</span>
+                </div>
+                <button onclick="checkout()" class="w-full bg-berry hover:bg-blushDark text-white font-display font-bold py-3.5 rounded-full shadow-kawaii transition cursor-pointer">
+                    Checkout Sekarang ✨
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 transition-all duration-300 bg-cocoa text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-full shadow-lg flex items-center gap-2">
+        <span>🌸</span> <span id="toast-msg">Produk ditambahkan!</span>
+    </div>
+
+    <script>
+        const products = [
+            {
+                id: 1,
+                name: "Berry Dew Glow Serum",
+                category: "serum",
+                tag: "Best Seller",
+                price: 89000,
+                volume: "30 ml",
+                bgCard: "bg-blush/35",
+                ingredients: "5% Niacinamide + Strawberry Extract + Hyaluronic Acid",
+                desc: "Serum pencerah harian dengan tekstur water-jelly yang cepat meresap, menyamarkan noda hitam dan memberi efek glass skin.",
+                svg: `
+                <svg viewBox="0 0 200 200" class="w-40 h-40 mx-auto drop-shadow-sm">
+                    <circle cx="100" cy="105" r="72" fill="#FFFFFF" opacity="0.65"/>
+                    <path d="M84 26 C84 14, 116 14, 116 26 L118 48 L82 48 Z" fill="#FF5C8A"/>
+                    <rect x="76" y="46" width="48" height="14" rx="5" fill="#FFFFFF" stroke="#4A3B3C" stroke-width="3"/>
+                    <rect x="66" y="60" width="68" height="112" rx="24" fill="#FFE5EC" stroke="#4A3B3C" stroke-width="3"/>
+                    <path d="M68 102 Q100 94 132 102 L132 148 C132 160 122 170 110 170 L90 170 C78 170 68 160 68 148 Z" fill="#FF9BB3"/>
+                    <rect x="75" y="108" width="50" height="48" rx="12" fill="#FFFFFF"/>
+                    <circle cx="89" cy="127" r="3" fill="#4A3B3C"/>
+                    <circle cx="111" cy="127" r="3" fill="#4A3B3C"/>
+                    <ellipse cx="83" cy="133" rx="4" ry="2" fill="#FF8FA3"/>
+                    <ellipse cx="117" cy="133" rx="4" ry="2" fill="#FF8FA3"/>
+                    <path d="M96 132 Q100 137 104 132" fill="none" stroke="#4A3B3C" stroke-width="2.2" stroke-linecap="round"/>
+                    <text x="150" y="55" font-size="18">🍓</text>
+                </svg>`
+            },
+            {
+                id: 2,
+                name: "Peach Sorbet Moisturizer",
+                category: "moisturizer",
+                tag: "Hydrating",
+                price: 95000,
+                volume: "50 gr",
+                bgCard: "bg-peach/60",
+                ingredients: "Peach Ceramide + Panthenol + Squalane",
+                desc: "Pelembap bertekstur sorbet lembut yang meleleh di kulit, mengunci kelembapan 24 jam dan menenangkan kemerahan.",
+                svg: `
+                <svg viewBox="0 0 200 200" class="w-40 h-40 mx-auto drop-shadow-sm">
+                    <circle cx="100" cy="105" r="72" fill="#FFFFFF" opacity="0.65"/>
+                    <rect x="48" y="64" width="104" height="22" rx="11" fill="#FFB703" stroke="#4A3B3C" stroke-width="3"/>
+                    <path d="M54 86 L146 86 L140 148 C139 158 130 164 120 164 L80 164 C70 164 61 158 60 148 Z" fill="#FFF1E6" stroke="#4A3B3C" stroke-width="3"/>
+                    <circle cx="85" cy="118" r="3.2" fill="#4A3B3C"/>
+                    <circle cx="115" cy="118" r="3.2" fill="#4A3B3C"/>
+                    <ellipse cx="77" cy="124" rx="4.5" ry="2.2" fill="#FF9BB3"/>
+                    <ellipse cx="123" cy="124" rx="4.5" ry="2.2" fill="#FF9BB3"/>
+                    <path d="M95 123 Q100 129 105 123" fill="none" stroke="#4A3B3C" stroke-width="2.2" stroke-linecap="round"/>
+                    <text x="144" y="58" font-size="18">🍑</text>
+                </svg>`
+            },
+            {
+                id: 3,
+                name: "Matcha Cloud Whip Wash",
+                category: "cleanser",
+                tag: "Gentle pH 5.5",
+                price: 68000,
+                volume: "100 ml",
+                bgCard: "bg-matcha/60",
+                ingredients: "Uji Matcha Extract + Centella Asiatica + Amino Acid",
+                desc: "Sabun cuci muka dengan busa selembut awan yang mengangkat minyak berlebih tanpa membuat kulit terasa kering atau ketarik.",
+                svg: `
+                <svg viewBox="0 0 200 200" class="w-40 h-40 mx-auto drop-shadow-sm">
+                    <circle cx="100" cy="105" r="72" fill="#FFFFFF" opacity="0.65"/>
+                    <rect x="64" y="30" width="72" height="13" rx="4" fill="#74C69D" stroke="#4A3B3C" stroke-width="3"/>
+                    <path d="M67 43 L133 43 L123 138 L77 138 Z" fill="#D8F3DC" stroke="#4A3B3C" stroke-width="3" stroke-linejoin="round"/>
+                    <rect x="81" y="138" width="38" height="22" rx="6" fill="#FFFFFF" stroke="#4A3B3C" stroke-width="3"/>
+                    <path d="M85 86 Q90 80 95 86" fill="none" stroke="#4A3B3C" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M105 86 Q110 80 115 86" fill="none" stroke="#4A3B3C" stroke-width="2.5" stroke-linecap="round"/>
+                    <ellipse cx="83" cy="93" rx="4" ry="2" fill="#FF8FA3"/>
+                    <ellipse cx="117" cy="93" rx="4" ry="2" fill="#FF8FA3"/>
+                    <circle cx="100" cy="94" r="2.8" fill="#FF5C8A"/>
+                    <text x="142" y="54" font-size="18">🍵</text>
+                </svg>`
+            },
+            {
+                id: 4,
+                name: "Rose Jelly Plump Lip Tint",
+                category: "lip",
+                tag: "New!",
+                price: 59000,
+                volume: "4.5 gr",
+                bgCard: "bg-lavender/80",
+                ingredients: "Rosehip Oil + Vitamin E + Shea Butter",
+                desc: "Lip tint glossy dengan warna pink mawar natural yang melembapkan bibir pecah-pecah sekaligus memberi stain tahan lama.",
+                svg: `
+                <svg viewBox="0 0 200 200" class="w-40 h-40 mx-auto drop-shadow-sm">
+                    <circle cx="100" cy="105" r="72" fill="#FFFFFF" opacity="0.65"/>
+                    <rect x="80" y="34" width="40" height="44" rx="12" fill="#FF8FA3" stroke="#4A3B3C" stroke-width="3"/>
+                    <rect x="76" y="76" width="48" height="86" rx="18" fill="#FFCCD5" stroke="#4A3B3C" stroke-width="3"/>
+                    <circle cx="91" cy="116" r="3" fill="#4A3B3C"/>
+                    <circle cx="109" cy="116" r="3" fill="#4A3B3C"/>
+                    <ellipse cx="85" cy="122" rx="3.8" ry="2" fill="#FF5C8A" opacity="0.7"/>
+                    <ellipse cx="115" cy="122" rx="3.8" ry="2" fill="#FF5C8A" opacity="0.7"/>
+                    <path d="M96 122 Q100 126 104 122" fill="none" stroke="#4A3B3C" stroke-width="2.2" stroke-linecap="round"/>
+                    <text x="140" y="56" font-size="18">🌸</text>
+                </svg>`
+            }
+        ];
+
+        let cart = [];
+
+        function formatRupiah(num) {
+            return 'Rp ' + num.toLocaleString('id-ID');
+        }
+
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('product-grid');
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+            grid.innerHTML = filtered.map(p => `
+                <div class="bg-white rounded-3xl p-4 shadow-card border border-blush/50 flex flex-col justify-between group hover:-translate-y-1.5 transition duration-300">
+                    <div>
+                        <div onclick="openModal(${p.id})" class="${p.bgCard} rounded-2xl p-4 relative cursor-pointer overflow-hidden">
+                            <span class="absolute top-3 left-3 bg-white/90 text-cocoa text-[11px] font-bold px-3 py-1 rounded-full shadow-2xs">${p.tag}</span>
+                            <div class="transform group-hover:scale-105 transition duration-300">
+                                ${p.svg}
+                            </div>
+                            <span class="block text-center text-[11px] font-semibold text-cocoaLight mt-1 opacity-80 group-hover:opacity-100">Klik untuk detail 🔍</span>
+                        </div>
+                        <div class="mt-4 px-1">
+                            <span class="text-[11px] font-semibold text-cocoaLight uppercase tracking-wider">${p.volume}</span>
+                            <h3 onclick="openModal(${p.id})" class="font-display font-bold text-lg text-cocoa hover:text-berry cursor-pointer transition mt-0.5">${p.name}</h3>
+                            <p class="text-xs text-cocoaLight line-clamp-2 mt-1">${p.desc}</p>
+                        </div>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-cream flex items-center justify-between px-1">
+                        <span class="font-display font-bold text-base text-berry">${formatRupiah(p.price)}</span>
+                        <button onclick="addToCart(${p.id})" class="bg-blush hover:bg-berry text-cocoa hover:text-white font-bold text-xs px-4 py-2.5 rounded-full transition cursor-pointer flex items-center gap-1.5">
+                            <span>+ Keranjang</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterProducts(cat) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = "filter-btn bg-berry text-white px-5 py-2 rounded-full text-sm font-bold shadow-sm transition cursor-pointer";
+                } else {
+                    btn.className = "filter-btn bg-white text-cocoaLight hover:bg-blush/40 border border-blush px-5 py-2 rounded-full text-sm font-semibold transition cursor-pointer";
+                }
+            });
+            renderProducts(cat);
+        }
+
+        function openModal(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById('modal-body').innerHTML = `
+                <div class="${p.bgCard} rounded-2xl p-4 mb-4">
+                    ${p.svg}
+                </div>
+                <span class="bg-blush/60 text-berry text-xs font-bold px-3 py-1 rounded-full">${p.tag} • ${p.volume}</span>
+                <h3 class="font-display text-2xl font-bold text-cocoa mt-2">${p.name}</h3>
+                <p class="font-display text-xl font-bold text-berry mt-1">${formatRupiah(p.price)}</p>
+                <p class="text-sm text-cocoaLight mt-3 leading-relaxed">${p.desc}</p>
+                <div class="bg-cream p-3.5 rounded-2xl mt-4 border border-blush/60">
+                    <p class="text-xs font-bold text-cocoa">✨ Hero Ingredients:</p>
+                    <p class="text-xs text-cocoaLight mt-1">${p.ingredients}</p>
+                </div>
+                <button onclick="addToCart(${p.id}); closeModal();" class="w-full mt-5 bg-berry hover:bg-blushDark text-white font-display font-bold py-3.5 rounded-full shadow-kawaii transition cursor-pointer">
+                    Tambah ke Keranjang 🛍️
+                </button>
+            `;
+            const modal = document.getElementById('quick-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('quick-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`${product.name} masuk keranjang!`);
+        }
+
+        function changeQty(id, delta) {
+            const index = cart.findIndex(item => item.id === id);
+            if (index > -1) {
+                cart[index].qty += delta;
+                if (cart[index].qty <= 0) {
+                    cart.splice(index, 1);
+                }
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const itemsContainer = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.textContent = totalQty;
+            totalEl.textContent = formatRupiah(totalPrice);
+
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = `
+                    <div class="text-center py-12 text-cocoaLight">
+                        <p class="text-4xl mb-2">🧺</p>
+                        <p class="font-semibold text-sm">Keranjangmu masih kosong nih~</p>
+                        <p class="text-xs mt-1">Yuk pilih skincare gemes favoritmu!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            itemsContainer.innerHTML = cart.map(item => `
+                <div class="bg-white p-3.5 rounded-2xl border border-blush/60 flex items-center justify-between gap-3">
+                    <div>
+                        <h4 class="font-display font-bold text-sm text-cocoa">${item.name}</h4>
+                        <p class="text-xs font-bold text-berry mt-0.5">${formatRupiah(item.price)}</p>
+                    </div>
+                    <div class="flex items-center gap-2 bg-cream px-2.5 py-1 rounded-full border border-blush">
+                        <button onclick="changeQty(${item.id}, -1)" class="w-6 h-6 font-bold text-cocoa hover:text-berry cursor-pointer">-</button>
+                        <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                        <button onclick="changeQty(${item.id}, 1)" class="w-6 h-6 font-bold text-cocoa hover:text-berry cursor-pointer">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                showToast("Keranjang masih kosong, Bestie!");
+                return;
+            }
+            cart = [];
+            updateCartUI();
+            toggleCart();
+            showToast("Yeay! Pesananmu berhasil dibuat ✨");
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
